@@ -111,7 +111,7 @@ export default function QuickPaneApp() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-screen w-screen items-center rounded-[var(--app-corner-radius)] border border-white/10 bg-background/50 backdrop-blur-xl px-5 shadow-lg gap-2"
+      className="flex h-screen w-screen items-center rounded-[var(--app-corner-radius)] border border-border bg-background/50 backdrop-blur-xl px-5 gap-2"
     >
       <input
         ref={inputRef}

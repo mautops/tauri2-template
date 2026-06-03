@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { DecorativeBlobs } from '@/components/DecorativeBlobs'
 
 interface LoadingPageProps {
   message?: string
@@ -69,49 +70,6 @@ function AnimatedSpinner({ size }: { size: 'sm' | 'md' | 'lg' }) {
   )
 }
 
-function DecorativeBackground() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
-        className="absolute -left-32 -top-32 size-64 rounded-full bg-primary/5"
-        animate={{
-          scale: [1, 1.1, 1],
-          x: [0, 20, 0],
-          y: [0, -20, 0],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute -bottom-32 -right-32 size-96 rounded-full bg-primary/5"
-        animate={{
-          scale: [1, 1.15, 1],
-          x: [0, -30, 0],
-          y: [0, 30, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: 1,
-        }}
-      />
-      <motion.div
-        className="absolute left-1/2 top-1/2 size-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/3"
-        animate={{
-          scale: [0.8, 1.2, 0.8],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 6,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: 0.5,
-        }}
-      />
-    </div>
-  )
-}
-
 export function LoadingPage({
   message,
   variant = 'fullscreen',
@@ -152,12 +110,12 @@ export function LoadingPage({
     <div
       className={cn(
         'relative flex h-screen w-full flex-col items-center justify-center overflow-hidden',
-        'rounded-[var(--app-corner-radius)] glass',
+        'rounded-[var(--app-corner-radius)]',
         className
       )}
     >
       <div data-tauri-drag-region className="h-10 w-full shrink-0" />
-      <DecorativeBackground />
+      <DecorativeBlobs />
       <div className="flex flex-1 items-center justify-center">{content}</div>
     </div>
   )

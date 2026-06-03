@@ -16,7 +16,7 @@ export function RightSideBar({ children, className }: RightSideBarProps) {
 
   return (
     <aside
-      className={cn('flex h-full flex-col border-l glass', className)}
+      className={cn('flex h-full flex-col border-l', className)}
       aria-label="Right sidebar"
     >
       {children || (

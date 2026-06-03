@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-03T00:00:00.000Z",
+  "title": "Design System: Tauri React Template",
+  "extensions": {
+    "colorMeta": {
+      "ink-black": {
+        "role": "primary",
+        "displayName": "墨石 (Bone Black)",
+        "canonical": "oklch(20.5% 0 0)",
+        "tonalRamp": [
+          "oklch(12% 0 0)",
+          "oklch(18% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(65% 0 0)",
+          "oklch(80% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "near-white": {
+        "role": "neutral",
+        "displayName": "近白 (Near White)",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(92% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(96% 0 0)",
+          "oklch(97% 0 0)",
+          "oklch(98% 0 0)",
+          "oklch(99% 0 0)",
+          "oklch(99.5% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "muted-surface": {
+        "role": "neutral",
+        "displayName": "微灰 (Muted Surface)",
+        "canonical": "oklch(97% 0 0)",
+        "tonalRamp": [
+          "oklch(88% 0 0)",
+          "oklch(91% 0 0)",
+          "oklch(93% 0 0)",
+          "oklch(95% 0 0)",
+          "oklch(96% 0 0)",
+          "oklch(97% 0 0)",
+          "oklch(98% 0 0)",
+          "oklch(99% 0 0)"
+        ]
+      },
+      "mint-glass": {
+        "role": "primary",
+        "displayName": "薄荷玻璃 (Mint Glass)",
+        "canonical": "oklch(52% 0.16 162)",
+        "tonalRamp": [
+          "oklch(14% 0.06 162)",
+          "oklch(25% 0.12 162)",
+          "oklch(40% 0.16 162)",
+          "oklch(52% 0.16 162)",
+          "oklch(65% 0.14 162)",
+          "oklch(78% 0.10 162)",
+          "oklch(90% 0.05 162)",
+          "oklch(96% 0.02 162)"
+        ]
+      },
+      "deep-mineral-blue": {
+        "role": "primary",
+        "displayName": "深蓝矿物 (Deep Mineral Blue)",
+        "canonical": "oklch(52% 0.18 260)",
+        "tonalRamp": [
+          "oklch(14% 0.07 260)",
+          "oklch(26% 0.13 260)",
+          "oklch(40% 0.18 260)",
+          "oklch(52% 0.18 260)",
+          "oklch(65% 0.16 260)",
+          "oklch(78% 0.11 260)",
+          "oklch(90% 0.06 260)",
+          "oklch(96% 0.02 260)"
+        ]
+      },
+      "dusk-indigo": {
+        "role": "primary",
+        "displayName": "暮霭靛 (Dusk Indigo)",
+        "canonical": "oklch(48% 0.16 280)",
+        "tonalRamp": [
+          "oklch(14% 0.07 280)",
+          "oklch(25% 0.12 280)",
+          "oklch(38% 0.16 280)",
+          "oklch(48% 0.16 280)",
+          "oklch(62% 0.14 280)",
+          "oklch(76% 0.10 280)",
+          "oklch(89% 0.05 280)",
+          "oklch(96% 0.02 280)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / UI Title",
+        "purpose": "窗口标题、对话框标题，桌面应用克制型展示字体"
+      },
+      "body": {
+        "displayName": "Body / UI Text",
+        "purpose": "正文、菜单项、标签、表单，系统原生字体栈"
+      },
+      "mono": {
+        "displayName": "Mono / Code",
+        "purpose": "代码、快捷键 kbd、技术数据展示"
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-sm",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Card 组件极轻阴影，从背景微抬"
+      },
+      {
+        "name": "overlay",
+        "value": "0 4px 8px 0 rgb(0 0 0 / 0.08)",
+        "purpose": "对话框、下拉菜单、tooltip 等浮层"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hover",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "按钮、链接 hover 状态过渡，150ms"
+      },
+      {
+        "name": "ease-dialog",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "对话框、浮层进入/退出，spring-like 但无回弹"
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "主操作按钮，每屏最多一个。实心高对比度，用于最重要操作。",
+      "html": "<button class=\"ds-btn-primary\">Save Changes</button>",
+      "css": ".ds-btn-primary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  height: 36px;\n  padding: 8px 16px;\n  background: var(--primary);\n  color: var(--primary-foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  font-weight: 500;\n  line-height: 1;\n  border: none;\n  border-radius: 8px;\n  cursor: default;\n  white-space: nowrap;\n  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);\n}\n.ds-btn-primary:hover {\n  opacity: 0.9;\n}\n.ds-btn-primary:focus-visible {\n  outline: 2px solid var(--ring);\n  outline-offset: 2px;\n}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "次要操作，与 primary 并列时降低视觉权重。",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  height: 36px;\n  padding: 8px 16px;\n  background: var(--secondary);\n  color: var(--secondary-foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  font-weight: 500;\n  line-height: 1;\n  border: none;\n  border-radius: 8px;\n  cursor: default;\n  white-space: nowrap;\n  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);\n}\n.ds-btn-secondary:hover {\n  opacity: 0.8;\n}\n.ds-btn-secondary:focus-visible {\n  outline: 2px solid var(--ring);\n  outline-offset: 2px;\n}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "最轻量按钮，hover 时才显示底色，用于工具栏和列表行内操作。",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.3-4.3\"/></svg>Search</button>",
+      "css": ".ds-btn-ghost {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  height: 36px;\n  padding: 8px 16px;\n  background: transparent;\n  color: var(--foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  font-weight: 500;\n  line-height: 1;\n  border: none;\n  border-radius: 8px;\n  cursor: default;\n  white-space: nowrap;\n  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);\n}\n.ds-btn-ghost:hover {\n  background: var(--accent);\n  color: var(--accent-foreground);\n}\n.ds-btn-ghost:focus-visible {\n  outline: 2px solid var(--ring);\n  outline-offset: 2px;\n}\n.ds-btn-ghost svg {\n  flex-shrink: 0;\n  width: 16px;\n  height: 16px;\n}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "内容容器，带极轻阴影和描边。不嵌套使用。",
+      "html": "<div class=\"ds-card\"><div style=\"font-weight:600;font-size:1rem;margin-bottom:4px\">Card Title</div><div style=\"color:var(--muted-foreground);font-size:0.875rem\">Supporting text that describes the card content.</div></div>",
+      "css": ".ds-card {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  padding: 24px;\n  background: var(--card);\n  color: var(--card-foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 1rem;\n  line-height: 1.6;\n  border: 1px solid var(--border);\n  border-radius: 14px;\n  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);\n}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "文本输入框，透明背景 + 底部描边，聚焦时 ring 色 outline。",
+      "html": "<input class=\"ds-input\" placeholder=\"Enter text...\" type=\"text\">",
+      "css": ".ds-input {\n  display: flex;\n  height: 36px;\n  width: 100%;\n  padding: 8px 12px;\n  background: transparent;\n  color: var(--foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  line-height: 1.6;\n  border: 1px solid var(--border);\n  border-radius: 8px;\n  cursor: text;\n  user-select: text;\n}\n.ds-input::placeholder {\n  color: var(--muted-foreground);\n}\n.ds-input:focus-visible {\n  outline: 2px solid var(--ring);\n  outline-offset: 2px;\n}"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "sidebar-item",
+      "description": "侧边栏导航项，当前选中态有 accent 背景。",
+      "html": "<div style=\"display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--sidebar);border-radius:8px;width:200px\"><div class=\"ds-sidebar-item ds-sidebar-item-active\">Dashboard</div><div class=\"ds-sidebar-item\">Settings</div><div class=\"ds-sidebar-item\">Help</div></div>",
+      "css": ".ds-sidebar-item {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 12px;\n  background: transparent;\n  color: var(--sidebar-foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  font-weight: 400;\n  line-height: 1.6;\n  border: none;\n  border-radius: 6px;\n  cursor: default;\n  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);\n}\n.ds-sidebar-item:hover {\n  background: var(--sidebar-accent);\n  color: var(--sidebar-accent-foreground);\n}\n.ds-sidebar-item-active {\n  background: var(--sidebar-accent);\n  color: var(--sidebar-accent-foreground);\n  font-weight: 500;\n}"
+    },
+    {
+      "name": "Command Palette Item",
+      "kind": "custom",
+      "refersTo": "command-item",
+      "description": "命令面板搜索结果项，左侧图标 + 标题 + 右侧快捷键 badge。",
+      "html": "<div class=\"ds-cmd-item\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>Lock Screen</span><kbd class=\"ds-cmd-kbd\">⌘L</kbd></div>",
+      "css": ".ds-cmd-item {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 12px;\n  background: transparent;\n  color: var(--popover-foreground);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 0.875rem;\n  line-height: 1.6;\n  border: none;\n  border-radius: 6px;\n  cursor: default;\n}\n.ds-cmd-item:hover {\n  background: var(--accent);\n  color: var(--accent-foreground);\n}\n.ds-cmd-item svg {\n  flex-shrink: 0;\n  width: 16px;\n  height: 16px;\n  opacity: 0.6;\n}\n.ds-cmd-kbd {\n  margin-left: auto;\n  padding: 1px 6px;\n  background: var(--muted);\n  color: var(--muted-foreground);\n  font-family: var(--font-mono, ui-monospace, monospace);\n  font-size: 0.75rem;\n  font-weight: 400;\n  line-height: 1.5;\n  border: 1px solid var(--border);\n  border-radius: 4px;\n}"
+    },
+    {
+      "name": "Glass Surface (Quick Pane)",
+      "kind": "custom",
+      "refersTo": "glass-surface",
+      "description": "macOS 浮动面板专属玻璃材质，半透明 + 模糊。不用于全局装饰。",
+      "html": "<div class=\"ds-glass\"><div style=\"font-weight:600;font-size:0.875rem\">Quick Note</div><div style=\"font-size:0.8125rem;opacity:0.6;margin-top:4px\">Type something...</div></div>",
+      "css": ".ds-glass {\n  padding: 24px;\n  background: oklch(100% 0 0 / 0.72);\n  color: oklch(20.5% 0 0);\n  font-family: var(--font-sans, -apple-system, sans-serif);\n  font-size: 1rem;\n  line-height: 1.6;\n  border: 1px solid oklch(0% 0 0 / 0.08);\n  border-radius: 12px;\n  backdrop-filter: blur(20px) saturate(1.2);\n  -webkit-backdrop-filter: blur(20px) saturate(1.2);\n}\n.dark .ds-glass {\n  background: oklch(14.5% 0 0 / 0.78);\n  border-color: oklch(100% 0 0 / 0.06);\n  color: oklch(98.5% 0 0);\n}"
+    }
+  ],
+  "narrative": {
+    "northStar": "原生工坊",
+    "overview": "这不是一个会大声宣告自己存在的设计系统。它像一间安静的工坊——工具趁手、光线正好、一切都摆在它该在的位置。使用者走进来，不用思考\"这个界面怎么用\"，因为每个交互都遵循桌面原生应用的惯例，每个元素都在它被期待出现的地方。设计服务于效率，但效率不需要牺牲质感。系统采用 OKLCH 色彩空间，提供 4 套可切换的配色方案 + 中性默认方案。亮/暗双模式通过 .dark class 驱动，所有语义 token 都能平滑过渡。",
+    "keyCharacteristics": [
+      "桌面原生：默认箭头光标、禁用文本选择、阻止弹性滚动、原生窗口控件",
+      "中性为底，色彩点睛：默认灰阶方案适配任何场景，4 套 accent 方案按需选用",
+      "交互温润：hover 状态有微妙过渡，阴影只在浮层出现且 blur ≤ 8px",
+      "安静：系统字体栈，无装饰性元素，模板本身不抢占使用者产品的视觉注意力"
+    ],
+    "rules": [
+      {
+        "name": "The Ghost Border Rule",
+        "body": "暗色模式下 border 和 input 描边使用 oklch(100% 0 0 / 10%) 透明度而非固定色值，确保在任何暗色背景上都自然融入。",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Chameleon Rule",
+        "body": "4 套方案的 primary 色相各不相同，但饱和度和亮度保持在同一感知区间（L 0.48–0.52，C 0.16–0.18）。切换方案不改变视觉重量，只改变色彩性格。",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Weight Rule",
+        "body": "只用 400（Regular）和 700（Bold）两个磅重。两个磅重已经足够建立清晰的层级对比。",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "所有 surface 在静态时是平的。阴影只在浮层出现，作为脱离文档流的状态信号，而非装饰。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "使用语义 token（bg-background，text-foreground），不使用原始色值",
+      "保持桌面原生交互惯例：默认箭头光标、禁用文本选择、阻止弹性滚动",
+      "用 OKLCH 定义颜色，保持感知均匀",
+      "接受 className prop 并用 cn() 合并，让组件可扩展",
+      "让阴影只在浮层出现，且 blur ≤ 8px",
+      "用 getState() 在回调中读取 Zustand 状态，避免不必要的重渲染"
+    ],
+    "donts": [
+      "使用 border-left 或 border-right 大于 1px 的彩色侧边条装饰",
+      "使用渐变文字（background-clip: text + gradient）",
+      "使用玻璃拟态作为全局默认材质风格",
+      "堆砌相同尺寸的 icon + heading + text 卡片阵列",
+      "每个 section 前面都放一个 tiny uppercase eyebrow",
+      "使用 01 / 02 / 03 数字标记作为每个 section 的默认装饰",
+      "让 heading 文字溢出容器",
+      "把 border: 1px solid 和 box-shadow 叠在同一个元素上作为装饰",
+      "在卡片 / 输入框上使用 ≥ 24px 的 border-radius",
+      "让页面看起来像 Electron 网页套壳、SaaS 仪表盘、过度设计的工具、或极客终端"
+    ]
+  }
+}

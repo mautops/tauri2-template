@@ -91,7 +91,7 @@ export function MainWindow({ children }: { children?: React.ReactNode }) {
   })
 
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden rounded-[var(--app-corner-radius)] glass">
+    <div className="relative flex h-screen w-full flex-col overflow-hidden rounded-[var(--app-corner-radius)]">
       <TitleBar />
 
       {/* Screen reader announcements for route/page changes */}

@@ -129,6 +129,9 @@
   "commandPalette.placeholder": "Type a command or search...",
   "commandPalette.noResults": "No results found.",
   "commandPalette.shortcutCheatsheet": "Shortcuts",
+  "commandPalette.footer.navigate": "navigate",
+  "commandPalette.footer.select": "select",
+  "commandPalette.footer.close": "close",
 
   "titlebar.default": "Tauri App v{{version}}",
   "sidebar.quickPaneEntries": "Quick Pane Entries",

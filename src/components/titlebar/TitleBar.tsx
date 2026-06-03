@@ -51,7 +51,7 @@ export function TitleBar({ className, title, forcePlatform }: TitleBarProps) {
       <div
         data-tauri-drag-region
         className={cn(
-          'relative flex h-10 w-full shrink-0 items-center justify-between border-b glass',
+          'relative flex h-10 w-full shrink-0 items-center justify-between border-b',
           className
         )}
       >
@@ -77,7 +77,7 @@ export function TitleBar({ className, title, forcePlatform }: TitleBarProps) {
     <div
       data-tauri-drag-region
       className={cn(
-        'relative flex h-10 w-full shrink-0 items-center justify-between border-b glass',
+        'relative flex h-10 w-full shrink-0 items-center justify-between border-b',
         className
       )}
     >

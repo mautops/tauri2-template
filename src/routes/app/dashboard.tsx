@@ -32,14 +32,14 @@ function NavigatorCards() {
       icon: FormInput,
       title: t('dashboard.navFormDemo'),
       desc: t('dashboard.navFormDemoDesc'),
-      color: 'text-blue-500 bg-blue-500/10',
+      color: 'text-primary bg-primary/10',
     },
     {
       to: '/app/db-demo',
       icon: Database,
       title: t('dashboard.navDbDemo'),
       desc: t('dashboard.navDbDemoDesc'),
-      color: 'text-emerald-500 bg-emerald-500/10',
+      color: 'text-accent-foreground bg-accent',
     },
   ] as const
 
@@ -102,13 +102,13 @@ function StatusOverview() {
 
   const statusColor = (status: boolean | null) => {
     if (status === null) return 'bg-muted-foreground/30'
-    return status ? 'bg-emerald-500' : 'bg-amber-500'
+    return status ? 'bg-primary' : 'bg-destructive/50'
   }
 
   const updateColor = (status: UpdateStatus) => {
-    if (status === 'available') return 'bg-emerald-500'
+    if (status === 'available') return 'bg-primary'
     if (status === 'up-to-date') return 'bg-muted-foreground/40'
-    if (status === 'checking') return 'bg-blue-500 animate-pulse'
+    if (status === 'checking') return 'bg-accent-foreground animate-pulse'
     return 'bg-muted-foreground/30'
   }
 
@@ -137,7 +137,7 @@ function StatusOverview() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+        <h2 className="text-sm font-semibold text-muted-foreground">
           {t('dashboard.status')}
         </h2>
         <div className="flex gap-2">
@@ -185,7 +185,7 @@ function StatusOverview() {
         <div className="flex items-center gap-3 rounded-lg border p-3">
           <div className="shrink-0">
             {notifGranted ? (
-              <Bell className="size-4 text-emerald-500" />
+              <Bell className="size-4 text-primary" />
             ) : (
               <BellOff className="size-4 text-muted-foreground" />
             )}
@@ -212,7 +212,7 @@ function StatusOverview() {
         {/* Update Status */}
         <div className="flex items-center gap-3 rounded-lg border p-3">
           {updateStatus === 'available' ? (
-            <BadgeCheck className="size-4 text-emerald-500 shrink-0" />
+            <BadgeCheck className="size-4 text-primary shrink-0" />
           ) : (
             <RotateCw
               className={`size-4 text-muted-foreground shrink-0 ${updateStatus === 'checking' ? 'animate-spin' : ''}`}
@@ -273,7 +273,7 @@ function DashboardPage() {
       </div>
 
       <div>
-        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground mb-3">
           {t('dashboard.quickNav')}
         </h2>
         <NavigatorCards />

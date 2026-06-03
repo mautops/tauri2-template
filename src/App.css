@@ -53,8 +53,8 @@
   /* Glass surface utility — semi-transparent with backdrop blur */
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(1.2);
-    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    backdrop-filter: blur(8px) saturate(1.2);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
     border-color: var(--glass-border);
   }
 

@@ -129,6 +129,9 @@
   "commandPalette.placeholder": "输入命令或搜索...",
   "commandPalette.noResults": "未找到结果。",
   "commandPalette.shortcutCheatsheet": "快捷键",
+  "commandPalette.footer.navigate": "导航",
+  "commandPalette.footer.select": "选择",
+  "commandPalette.footer.close": "关闭",
 
   "titlebar.default": "Tauri 应用 v{{version}}",
   "sidebar.quickPaneEntries": "快捷输入记录",

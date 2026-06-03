@@ -1,0 +1,6 @@
+{
+  "files": ["index.html", "quick-pane.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

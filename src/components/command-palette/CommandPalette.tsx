@@ -122,15 +122,15 @@ export function CommandPalette() {
           <kbd className="px-1.5 py-0.5 bg-muted border rounded font-mono text-[10px]">
             &uarr;&darr;
           </kbd>
-          navigate
+          {t('commandPalette.footer.navigate')}
           <kbd className="px-1.5 py-0.5 bg-muted border rounded font-mono text-[10px]">
             enter
           </kbd>
-          select
+          {t('commandPalette.footer.select')}
           <kbd className="px-1.5 py-0.5 bg-muted border rounded font-mono text-[10px]">
             esc
           </kbd>
-          close
+          {t('commandPalette.footer.close')}
         </span>
         <button
           type="button"

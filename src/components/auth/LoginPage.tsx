@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuthStore } from '@/store/auth-store'
+import { LoginBlobs } from '@/components/DecorativeBlobs'
 import { cn } from '@/lib/utils'
 
 const containerVariants = {
@@ -65,34 +66,7 @@ export function LoginPage() {
     >
       <div data-tauri-drag-region className="h-10 w-full shrink-0" />
 
-      {/* Subtle background blur targets — barely visible, blurred by the card */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute -left-20 -top-20 size-48 rounded-full bg-primary/5"
-          animate={{ scale: [1, 1.08, 1] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute -bottom-24 -right-24 size-56 rounded-full bg-primary/4"
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 1,
-          }}
-        />
-        <motion.div
-          className="absolute left-1/2 top-1/2 size-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/3"
-          animate={{ scale: [0.9, 1.15, 0.9] }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 0.5,
-          }}
-        />
-      </div>
+      <LoginBlobs />
 
       <div className="relative z-10 flex flex-1 items-center justify-center">
         <motion.div
@@ -105,7 +79,7 @@ export function LoginPage() {
           transition={
             shake ? { duration: 0.4 } : { duration: 0.4, ease: 'easeOut' }
           }
-          className="w-full max-w-sm space-y-6 rounded-xl border glass p-8 shadow-lg text-card-foreground"
+          className="w-full max-w-sm space-y-6 rounded-xl border p-8 text-card-foreground"
         >
           <motion.div
             variants={containerVariants}
