@@ -34,25 +34,25 @@ const colorSchemes: {
     id: 'supabase',
     labelKey: 'preferences.appearance.colorScheme.supabase',
     descriptionKey: 'preferences.appearance.colorScheme.supabaseDescription',
-    colors: ['#1a2e26', '#3ecf8e'],
+    colors: ['#0d2d2b', '#2dcf86'],
   },
   {
     id: 'vercel',
     labelKey: 'preferences.appearance.colorScheme.vercel',
     descriptionKey: 'preferences.appearance.colorScheme.vercelDescription',
-    colors: ['#000000', '#ffffff'],
+    colors: ['#0a0a0a', '#f5f5f5'],
   },
   {
     id: 'linear',
     labelKey: 'preferences.appearance.colorScheme.linear',
     descriptionKey: 'preferences.appearance.colorScheme.linearDescription',
-    colors: ['#1c1e26', '#5e6ad2'],
+    colors: ['#0e1a36', '#3d57e0'],
   },
   {
     id: 'stripe',
     labelKey: 'preferences.appearance.colorScheme.stripe',
     descriptionKey: 'preferences.appearance.colorScheme.stripeDescription',
-    colors: ['#1a1b3a', '#635bff'],
+    colors: ['#151039', '#534eef'],
   },
 ]
 

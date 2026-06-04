@@ -5,12 +5,28 @@ export interface ApiClientOptions {
   headers?: Record<string, string>
 }
 
+export enum ApiErrorType {
+  Network = 'NETWORK',
+  Timeout = 'TIMEOUT',
+  Server = 'SERVER',
+  Client = 'CLIENT',
+  Unknown = 'UNKNOWN',
+}
+
 export class ApiRequestError extends Error {
   status: number
-  constructor(message: string, status: number) {
+  type: ApiErrorType
+  constructor(message: string, status: number, type?: ApiErrorType) {
     super(message)
     this.name = 'ApiRequestError'
     this.status = status
+    this.type =
+      type ??
+      (status >= 500
+        ? ApiErrorType.Server
+        : status >= 400
+          ? ApiErrorType.Client
+          : ApiErrorType.Unknown)
   }
 }
 
@@ -49,6 +65,29 @@ async function request<T>(
     }
 
     return response.json() as Promise<T>
+  } catch (error) {
+    // Differentiate error types for better user-facing messages
+    if (error instanceof ApiRequestError) {
+      throw error
+    }
+
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new ApiRequestError('Request timed out', 0, ApiErrorType.Timeout)
+    }
+
+    if (error instanceof TypeError && error.message === 'Failed to fetch') {
+      throw new ApiRequestError(
+        'Network error — check your connection',
+        0,
+        ApiErrorType.Network
+      )
+    }
+
+    throw new ApiRequestError(
+      error instanceof Error ? error.message : 'Unknown error',
+      0,
+      ApiErrorType.Unknown
+    )
   } finally {
     clearTimeout(timer)
   }

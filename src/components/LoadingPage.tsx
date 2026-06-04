@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { DecorativeBlobs } from '@/components/DecorativeBlobs'
 
@@ -43,6 +43,7 @@ const dotPositions = {
 }
 
 function AnimatedSpinner({ size }: { size: 'sm' | 'md' | 'lg' }) {
+  const prefersReducedMotion = useReducedMotion()
   const s = sizeMap[size]
   const positions = dotPositions[size]
 
@@ -56,13 +57,21 @@ function AnimatedSpinner({ size }: { size: 'sm' | 'md' | 'lg' }) {
         >
           <motion.div
             className={cn('rounded-full bg-primary', s.dot)}
-            animate={{ opacity: [0.15, 1, 0.15], scale: [0.7, 1, 0.7] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              delay: i * 0.15,
-              ease: 'easeInOut',
-            }}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 0.6 }
+                : { opacity: [0.15, 1, 0.15], scale: [0.7, 1, 0.7] }
+            }
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : {
+                    duration: 1.5,
+                    repeat: Infinity,
+                    delay: i * 0.15,
+                    ease: 'easeInOut',
+                  }
+            }
           />
         </div>
       ))}
@@ -76,20 +85,34 @@ export function LoadingPage({
   size = 'md',
   className,
 }: LoadingPageProps) {
+  const prefersReducedMotion = useReducedMotion()
+
   const content = (
     <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.96 }}
+      initial={
+        prefersReducedMotion
+          ? { opacity: 0.6 }
+          : { opacity: 0, y: 16, scale: 0.96 }
+      }
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.5, ease: 'easeOut' }
+      }
       className="flex flex-col items-center justify-center gap-5"
     >
       <AnimatedSpinner size={size} />
 
       {message && (
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={prefersReducedMotion ? { opacity: 0.6 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.4 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { delay: 0.3, duration: 0.4 }
+          }
           className="text-sm font-medium text-muted-foreground"
         >
           {message}

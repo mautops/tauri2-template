@@ -2,6 +2,8 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { commands } from '@/lib/tauri-bindings'
 import { saveCrashState } from '@/lib/recovery'
 import { logger } from '@/lib/logger'
+import { i18n } from '@/i18n/config'
+import { Button } from '@/components/ui/button'
 
 interface Props {
   children: ReactNode
@@ -14,10 +16,13 @@ interface State {
 }
 
 /**
- * Simple error boundary that saves app state before crashes
+ * Error boundary that saves app state before crashes.
  *
- * Automatically saves crash data to recovery files for debugging
- * Shows a user-friendly error message instead of a blank screen
+ * Automatically saves crash data to recovery files for debugging.
+ * Shows a user-friendly, i18n-aware error message instead of a blank screen.
+ *
+ * Uses the i18n instance directly (not the useTranslation hook) because
+ * class components cannot use React hooks.
  */
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
@@ -26,7 +31,6 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): State {
-    // Update state so the next render will show the fallback UI
     return {
       hasError: true,
       error,
@@ -52,15 +56,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private async saveCrashData(error: Error, errorInfo: ErrorInfo) {
     try {
-      // Get basic app state - extend this based on your app's needs
       const appState = {
         url: window.location.href,
         userAgent: navigator.userAgent,
         timestamp: new Date().toISOString(),
-        // Add more app state here as needed:
-        // currentUser: getCurrentUser(),
-        // activeFeatures: getActiveFeatures(),
-        // etc.
       }
 
       await saveCrashState(appState, {
@@ -89,11 +88,13 @@ export class ErrorBoundary extends Component<Props, State> {
 
   override render() {
     if (this.state.hasError) {
+      const t = i18n.t.bind(i18n)
+
       return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-background p-8">
           <div className="w-full max-w-md text-center">
             <div className="mb-6">
-              <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-destructive/10 flex items-center justify-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
                 <svg
                   className="h-8 w-8 text-destructive"
                   aria-hidden="true"
@@ -109,42 +110,39 @@ export class ErrorBoundary extends Component<Props, State> {
                   />
                 </svg>
               </div>
-              <h1 className="text-2xl font-bold text-foreground mb-2">
-                Something went wrong
+              <h1 className="mb-2 text-2xl font-bold text-foreground">
+                {t('common.error.crashTitle')}
               </h1>
-              <p className="text-muted-foreground mb-6">
-                The application encountered an unexpected error. Your data has
-                been saved automatically.
+              <p className="mb-6 text-muted-foreground">
+                {t('common.error.crashMessage')}
               </p>
             </div>
 
             <div className="space-y-3">
-              <button
-                onClick={this.handleReload}
-                className="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
-              >
-                Reload Application
-              </button>
+              <Button onClick={this.handleReload} className="w-full">
+                {t('common.error.reloadApp')}
+              </Button>
 
-              <button
+              <Button
+                variant="secondary"
                 onClick={this.handleResetAndReload}
-                className="w-full px-4 py-2 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/90 transition-colors"
+                className="w-full"
               >
-                Reset &amp; Reload
-              </button>
+                {t('common.error.resetAndReload')}
+              </Button>
             </div>
 
             {import.meta.env.DEV && this.state.error && (
               <details className="mt-6 text-left">
                 <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">
-                  Error Details (Development Only)
+                  {t('common.error.errorDetails')}
                 </summary>
-                <div className="mt-2 p-3 bg-muted rounded-md text-xs font-mono">
-                  <div className="text-destructive font-semibold mb-1">
+                <div className="mt-2 rounded-md bg-muted p-3 font-mono text-xs">
+                  <div className="mb-1 font-semibold text-destructive">
                     {this.state.error.name}: {this.state.error.message}
                   </div>
                   {this.state.error.stack && (
-                    <pre className="whitespace-pre-wrap text-muted-foreground overflow-auto">
+                    <pre className="overflow-auto whitespace-pre-wrap text-muted-foreground">
                       {this.state.error.stack}
                     </pre>
                   )}

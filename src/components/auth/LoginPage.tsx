@@ -44,16 +44,34 @@ export function LoginPage() {
   const [password, setPassword] = useState('admin')
   const [error, setError] = useState('')
   const [shake, setShake] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const success = login(username, password)
+
+    // Prevent double-submission
+    if (isSubmitting) return
+
+    // Client-side input sanitization: trim and validate
+    const trimmedUsername = username.trim()
+    const trimmedPassword = password.trim()
+
+    if (!trimmedUsername || !trimmedPassword) {
+      setError(t('login.error.empty'))
+      return
+    }
+
+    setIsSubmitting(true)
+
+    // Small delay so the user perceives the action (avoid flash for instant errors)
+    const success = login(trimmedUsername, trimmedPassword)
     if (success) {
       navigate({ to: '/app/dashboard' })
     } else {
       setError(t('login.error.invalid'))
       setShake(true)
       setTimeout(() => setShake(false), 400)
+      setIsSubmitting(false)
     }
   }
 
@@ -115,11 +133,13 @@ export function LoginPage() {
                 type="text"
                 placeholder="admin"
                 value={username}
+                maxLength={128}
                 onChange={e => {
                   setUsername(e.target.value)
                   setError('')
                 }}
                 required
+                autoComplete="username"
               />
             </motion.div>
 
@@ -130,11 +150,13 @@ export function LoginPage() {
                 type="password"
                 placeholder="admin"
                 value={password}
+                maxLength={128}
                 onChange={e => {
                   setPassword(e.target.value)
                   setError('')
                 }}
                 required
+                autoComplete="current-password"
               />
             </motion.div>
 
@@ -143,8 +165,8 @@ export function LoginPage() {
             </AnimatePresence>
 
             <motion.div variants={itemVariants}>
-              <Button type="submit" className="w-full">
-                {t('login.submit')}
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? t('common.loading') : t('login.submit')}
               </Button>
             </motion.div>
           </motion.form>

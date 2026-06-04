@@ -8,7 +8,10 @@ interface LeftSideBarProps {
 export function LeftSideBar({ children, className }: LeftSideBarProps) {
   return (
     <aside
-      className={cn('flex h-full flex-col border-r', className)}
+      className={cn(
+        'flex h-full flex-col border-r border-sidebar-border bg-sidebar/85',
+        className
+      )}
       aria-label="Left sidebar"
     >
       {children}

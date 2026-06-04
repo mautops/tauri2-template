@@ -19,23 +19,27 @@ export const Route = createFileRoute('/app/form-demo')({
   component: FormDemoPage,
 })
 
-const profileSchema = z.object({
-  displayName: z.string().min(2, 'Display name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  bio: z.string().max(200, 'Bio must be 200 characters or less').optional(),
-})
+function useProfileSchema() {
+  const { t } = useTranslation()
+  return z.object({
+    displayName: z.string().min(2, t('formDemo.fields.displayNameError')),
+    email: z.string().email(t('formDemo.fields.emailError')),
+    bio: z.string().max(200, t('formDemo.fields.bioError')).optional(),
+  })
+}
 
-type ProfileFormValues = z.infer<typeof profileSchema>
+type ProfileFormValues = z.infer<ReturnType<typeof useProfileSchema>>
 
 function FormDemoPage() {
   const { t } = useTranslation()
+  const profileSchema = useProfileSchema()
 
   const form = useZodForm(profileSchema, {
     defaultValues: { displayName: '', email: '', bio: '' },
   })
 
   function onSubmit(values: ProfileFormValues) {
-    toast.success(`Profile saved: ${values.displayName}`)
+    toast.success(t('formDemo.saved', { name: values.displayName }))
     console.log(values)
   }
 
@@ -64,7 +68,7 @@ function FormDemoPage() {
               <FormItem>
                 <FormLabel>{t('formDemo.fields.displayName')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Alice" {...field} />
+                  <Input placeholder="Alice" maxLength={100} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -81,6 +85,7 @@ function FormDemoPage() {
                   <Input
                     type="email"
                     placeholder="alice@example.com"
+                    maxLength={254}
                     {...field}
                   />
                 </FormControl>
@@ -101,6 +106,7 @@ function FormDemoPage() {
                 <FormControl>
                   <Input
                     placeholder={t('formDemo.fields.bioPlaceholder')}
+                    maxLength={200}
                     {...field}
                   />
                 </FormControl>
@@ -113,7 +119,9 @@ function FormDemoPage() {
           />
 
           <Button type="submit" disabled={form.formState.isSubmitting}>
-            {t('formDemo.submit')}
+            {form.formState.isSubmitting
+              ? t('formDemo.submitting')
+              : t('formDemo.submit')}
           </Button>
         </form>
       </Form>
