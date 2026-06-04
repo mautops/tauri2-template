@@ -1,0 +1,55 @@
+src/theme-variables.css
+  61dbaa0ed460080a 31,69,105
+src/routes/app/form-demo.tsx
+  61dbaa0ed460080a 22-29,31,35,42,71,88,109,122-124
+src/color-schemes.css
+  61dbaa0ed460080a 26,28-35,39,43,45,47-48,50-67,69-72,76-106,110,113-114,116,118-119,122,124-127,130-138,140-141,143,147-148,150,152-157,159-177,181,184-190,192-209,211-214,218-248,252,255-261,263-280,282-285,289-319
+src/components/ErrorBoundary.tsx
+  61dbaa0ed460080a 5-6,19,21-25,91-92,97,113-114,116-117,122-124,126-127,129,131-132,138,140-141,145
+src/components/LoadingPage.tsx
+  61dbaa0ed460080a 1,46,60-74,88-89,92-96,98-102,109,111-115
+locales/zh.json
+  61dbaa0ed460080a 58,93-104,180,217-219,221-222,227-228
+src/components/auth/LoginPage.tsx
+  61dbaa0ed460080a 47,51-67,74,136,142,153,159,168-169
+src/components/layout/RightSideBar.tsx
+  61dbaa0ed460080a 19-22
+src/lib/api-client.ts
+  61dbaa0ed460080a 8-15,18-19,23-29,68-90
+src/components/preferences/panes/AppearancePane.tsx
+  61dbaa0ed460080a 37,43,49,55
+src/components/ui/badge.tsx
+  61dbaa0ed460080a 17
+src/routes/app/db-demo.tsx
+  61dbaa0ed460080a 4,8-26,36-37,42-43,45,49,53-54,56-57,59-60,80-86,97-114,116-124,126-131,133-180
+package.json
+  61dbaa0ed460080a 4
+src/components/layout/LeftSideBar.tsx
+  61dbaa0ed460080a 11-14
+src-tauri/tauri.conf.json
+  61dbaa0ed460080a 4
+locales/en.json
+  61dbaa0ed460080a 58,93-104,180,217-219,221-222,227-229
+src/components/ui/button.tsx
+  61dbaa0ed460080a 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.0",
+  "base_commit_sha": "ed4e87fb762a5dbcda24b0f0fcfeabca2190fe28",
+  "prompts": {
+    "61dbaa0ed460080a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3580bff8-127b-4add-a41b-827d3e09ee3a",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "HiOps <hiops@cvte.com>",
+      "messages": [],
+      "total_additions": 1054,
+      "total_deletions": 657,
+      "accepted_lines": 734,
+      "overriden_lines": 0
+    }
+  }
+}
