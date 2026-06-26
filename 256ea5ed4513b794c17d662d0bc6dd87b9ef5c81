@@ -1,0 +1,21 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "256ea5ed4513b794c17d662d0bc6dd87b9ef5c81",
+  "prompts": {
+    "d56f7ad056bd1b12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f02c3317-d2c4-46f0-9386-1d918e980cc3",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "HiOps <hiops@cvte.com>",
+      "messages": [],
+      "total_additions": 1288,
+      "total_deletions": 281,
+      "accepted_lines": 5,
+      "overriden_lines": 0
+    }
+  }
+}
