@@ -3,7 +3,7 @@
   "app": {
     "windows": [
       {
-        "title": "tauri-app",
+        "title": "",
         "width": 1000,
         "height": 700,
         "minWidth": 1000,
@@ -12,11 +12,15 @@
         "fullscreen": false,
         "maximized": false,
         "center": true,
-        "decorations": false,
+        "decorations": true,
         "alwaysOnTop": false,
-        "transparent": false,
+        "transparent": true,
         "shadow": true,
-        "dragDropEnabled": true
+        "dragDropEnabled": true,
+        "windowEffects": {
+          "effects": ["mica"],
+          "state": "active"
+        }
       }
     ]
   }

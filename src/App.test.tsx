@@ -18,18 +18,22 @@ describe('App', () => {
     )
   })
 
-  it('renders title bar with traffic light buttons', async () => {
+  // Window controls (traffic lights / min-max-close) are now provided by the
+  // native OS window decorations, not custom-drawn components, so they cannot
+  // be asserted in jsdom. Instead verify the title bar container exists with
+  // a tauri drag region and that the app-side toolbar (sidebar toggle) renders.
+  it('renders title bar with drag region and toolbar actions', async () => {
     render(<App />)
     await waitFor(
       () => {
-        const titleBarButtons = screen
-          .getAllByRole('button')
-          .filter(
-            button =>
-              button.getAttribute('aria-label')?.includes('window') ||
-              button.className.includes('window-control')
-          )
-        expect(titleBarButtons.length).toBeGreaterThan(0)
+        const dragRegion = document.querySelector('[data-tauri-drag-region]')
+        expect(dragRegion).not.toBeNull()
+
+        // TitleBarLeftActions renders the sidebar toggle button
+        const toggleButton = screen.getByRole('button', {
+          name: /left sidebar/i,
+        })
+        expect(toggleButton).toBeInTheDocument()
       },
       { timeout: 2000 }
     )

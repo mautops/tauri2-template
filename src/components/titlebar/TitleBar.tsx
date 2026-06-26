@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { usePlatform, type AppPlatform } from '@/hooks/use-platform'
-import { MacOSWindowControls } from './MacOSWindowControls'
-import { WindowsWindowControls } from './WindowsWindowControls'
 import {
   TitleBarLeftActions,
   TitleBarRightActions,
@@ -23,10 +21,13 @@ interface TitleBarProps {
 /**
  * Cross-platform title bar component.
  *
- * Renders platform-specific title bars:
- * - **macOS**: Custom title bar with traffic lights on LEFT
- * - **Windows**: Custom title bar with controls on RIGHT
- * - **Linux**: Toolbar only (native decorations provide window controls)
+ * Window controls (traffic lights / min-max-close buttons) are provided by
+ * the native window decorations (decorations: true in each platform config).
+ * - **macOS**: native traffic lights overlay the top-left; this bar pads left
+ *   to avoid overlapping them.
+ * - **Windows**: native title bar provides controls on the right; this bar
+ *   renders app actions + title below it.
+ * - **Linux**: native decorations provide controls; this bar is toolbar only.
  *
  * Use `forcePlatform` prop in development to test other platform layouts.
  */
@@ -45,7 +46,7 @@ export function TitleBar({ className, title, forcePlatform }: TitleBarProps) {
     return <LinuxTitleBar className={className} title={displayTitle} />
   }
 
-  // Windows: controls on the right
+  // Windows: native controls on the right; this bar holds app actions + title
   if (platform === 'windows') {
     return (
       <div
@@ -63,16 +64,16 @@ export function TitleBar({ className, title, forcePlatform }: TitleBarProps) {
         {/* Center - Title */}
         <TitleBarTitle title={displayTitle} />
 
-        {/* Right side - Actions + Window Controls */}
-        <div className="flex items-center">
+        {/* Right side - Actions */}
+        <div className="flex items-center pr-2">
           <TitleBarRightActions />
-          <WindowsWindowControls />
         </div>
       </div>
     )
   }
 
-  // macOS (default): traffic lights on the left
+  // macOS (default): native traffic lights overlay the top-left;
+  // pad left so app actions don't sit under them.
   return (
     <div
       data-tauri-drag-region
@@ -81,9 +82,10 @@ export function TitleBar({ className, title, forcePlatform }: TitleBarProps) {
         className
       )}
     >
-      {/* Left side - Window Controls + Actions */}
-      <div className="flex items-center">
-        <MacOSWindowControls />
+      {/* Left side - Actions (padded past native traffic lights) */}
+      {/* pl-[76px] ≈ macOS traffic-light cluster width + margin; empirical
+          value that tracks OS chrome, not app layout. */}
+      <div className="flex items-center pl-[76px]">
         <TitleBarLeftActions />
       </div>
 
